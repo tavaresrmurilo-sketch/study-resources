@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster Pro | Ace Your Important Exams</title>
+    <meta name="description" content="Comprehensive study platform with premium features to help you prepare for important exams. Access study materials, practice tests, and expert guidance.">
+    <meta name="keywords" content="exam preparation, study platform, premium study tools, test preparation, educational resources">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4F46E5",
+                        secondary: "#10B981",
+                        accent: "#F59E0B",
+                        dark: "#1F2937",
+                        light: "#F9FAFB"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'heading': ['Poppins', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-light font-sans text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-heading font-bold text-primary">StudyMaster<span class="text-accent">Pro</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <ul id="nav-menu" class="flex space-x-8"></ul>
+                    <div class="flex items-center space-x-4">
+                        <button id="login-btn" class="px-4 py-2 text-gray-600 hover:text-primary transition-colors">Log In</button>
+                        <button id="signup-btn" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-colors">Get Started Free</button>
+                    </div>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+                <ul id="mobile-nav-menu" class="space-y-3"></ul>
+                <div class="mt-6 space-y-3">
+                    <button class="w-full py-3 text-gray-600 border rounded-lg">Log In</button>
+                    <button class="w-full py-3 bg-primary text-white rounded-lg hover:bg-indigo-700">Get Started Free</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-indigo-600 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6">Ace Your Most Important Exams</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Comprehensive study platform with AI-powered tools, expert guidance, and premium resources to help you succeed.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors text-lg">Start Free Trial</button>
+                    <button class="px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-yellow-600 transition-colors text-lg">Explore Premium</button>
+                </div>
+                <p class="mt-6 text-sm opacity-80">No credit card required • 14-day free trial</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Why Choose StudyMaster Pro?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our platform combines cutting-edge technology with proven study methodologies to maximize your exam performance.</p>
+            </div>
+            
+            <div id="features-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Premium Plans Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Choose Your Study Plan</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Select the plan that best fits your study needs and budget. Premium unlocks all advanced features.</p>
+            </div>
+            
+            <div id="pricing-cards" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"></div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-600 mb-4">All plans include our 14-day money-back guarantee</p>
+                <button class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-colors">Compare All Features</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Success Stories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Join thousands of students who have aced their exams with StudyMaster Pro</p>
+            </div>
+            
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Find answers to common questions about our platform and premium features</p>
+            </div>
+            
+            <div id="faq-list" class="max-w-3xl mx-auto space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Ready to Transform Your Study Experience?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">Join over 50,000 successful students and start your journey to exam success today.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors text-lg">Start Free Trial</button>
+                <button class="px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-yellow-600 transition-colors text-lg">Get Premium Now</button>
+            </div>
+            <p class="mt-6 text-sm opacity-80">No commitment • Cancel anytime • 14-day free trial</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-heading font-bold text-white">StudyMaster<span class="text-accent">Pro</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">Empowering students worldwide to achieve academic excellence through innovative study tools and expert guidance.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-semibold text-lg mb-4">Platform</h3>
+                    <ul id="footer-platform-links" class="space-y-2 text-gray-400"></ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-semibold text-lg mb-4">Resources</h3>
+                    <ul id="footer-resources-links" class="space-y-2 text-gray-400"></ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-semibold text-lg mb-4">Company</h3>
+                    <ul id="footer-company-links" class="space-y-2 text-gray-400"></ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 StudyMaster Pro. All rights reserved. <a href="#" class="hover:text-white">Privacy Policy</a> • <a href="#" class="hover:text-white">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 bg-dark text-white p-4 shadow-lg z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0 md:mr-4">
+                    <p class="text-sm">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="cookie-accept" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 text-sm">Accept All</button>
+                    <button id="cookie-settings" class="px-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600 text-sm">Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Layer
+        const navigationData = [
+            { "label": "Home", "href": "#home", "icon": "fas fa-home" },
+            { "label": "Features", "href": "#features", "icon": "fas fa-star" },
+            { "label": "Pricing", "href": "#pricing", "icon": "fas fa-tag" },
+            { "label": "Resources", "href": "#resources", "icon": "fas fa-book" },
+            { "label": "About", "href": "#about", "icon": "fas fa-info-circle" }
+        ];
+
+        const featuresData = [
+            { 
+                "title": "AI-Powered Study Plans", 
+                "description": "Personalized study schedules that adapt to your learning pace and exam date.",
+                "icon": "fas fa-brain",
+                "color": "text-primary"
+            },
+            { 
+                "title": "Practice Test Generator", 
+                "description": "Unlimited practice tests with questions similar to actual exams.",
+                "icon": "fas fa-file-alt",
+                "color": "text-secondary"
+            },
+            { 
+                "title": "Progress Analytics", 
+                "description": "Detailed analytics to track your improvement and identify weak areas.",
+                "icon": "fas fa-chart-line",
+                "color": "text-accent"
+            },
+            { 
+                "title": "Expert Video Lessons", 
+                "description": "Access to premium video lessons from top educators and subject experts.",
+                "icon": "fas fa-video",
+                "color": "text-purple-500"
+            },
+            { 
+                "title": "Flashcard System", 
+                "description": "Smart flashcards with spaced repetition for optimal memory retention.",
+                "icon": "fas fa-layer-group",
+                "color": "text-pink-500"
+            },
+            { 
+                "title": "24/7 Tutor Support", 
+                "description": "Premium feature: Get help from expert tutors anytime you need it.",
+                "icon": "fas fa-headset",
+                "color": "text-green-500"
+            }
+        ];
+
+        const pricingData = [
+            {
+                "name": "Free",
+                "price": "$0",
+                "period": "forever",
+                "description": "Basic features for getting started",
+                "features": [
+                    "Limited practice tests",
+                    "Basic study materials",
+                    "Community support",
+                    "Progress tracking",
+                    "Mobile app access"
+                ],
+                "cta": "Get Started",
+                "highlighted": false,
+                "color": "gray"
+            },
+            {
+                "name": "Premium",
+                "price": "$29",
+                "period": "per month",
+                "description": "Most popular for serious students",
+                "features": [
+                    "Unlimited practice tests",
+                    "AI study plans",
+                    "Expert video lessons",
+                    "Priority tutor support",
+                    "Advanced analytics",
+                    "Offline access",
+                    "Custom flashcards",
+                    "Exam simulation"
+                ],
+                "cta": "Start Free Trial",
+                "highlighted": true,
+                "color": "primary"
+            },
+            {
+                "name": "Team",
+                "price": "$99",
+                "period": "per month",
+                "description": "For study groups and institutions",
+                "features": [
+                    "Everything in Premium",
+                    "Up to 10 users",
+                    "Group analytics",
+                    "Admin dashboard",
+                    "Custom branding",
+                    "Dedicated support",
+                    "API access",
+                    "Bulk user management"
+                ],
+                "cta": "Contact Sales",
+                "highlighted": false,
+                "color": "indigo"
+            }
+        ];
+
+        const testimonialsData = [
+            {
+                "name": "Sarah Johnson",
+                "role": "Medical Student",
+                "text": "StudyMaster Pro helped me pass the USMLE Step 1 with flying colors. The AI study plan was perfectly tailored to my schedule.",
+                "rating": 5,
+                "image": "https://picsum.photos/100?random=1"
+            },
+            {
+                "name": "Michael Chen",
+                "role": "Law Student",
+                "text": "The practice tests were incredibly similar to the actual bar exam. Premium features made all the difference in my preparation.",
+                "rating": 5,
+                "image": "https://picsum.photos/100?random=2"
+            },
+            {
+                "name": "Emily Rodriguez",
+                "role": "Engineering Student",
+                "text": "As an international student, the 24/7 tutor support was invaluable. I aced my FE exam thanks to this platform.",
+                "rating": 5,
+                "image": "https://picsum.photos/100?random=3"
+            }
+        ];
+
+        const faqData = [
+            {
+                "question": "What's included in the free trial?",
+                "answer": "The 14-day free trial gives you full access to all Premium features, including AI study plans, unlimited practice tests, and expert video lessons."
+            },
+            {
+                "question": "Can I cancel my subscription anytime?",
+                "answer": "Yes, you can cancel your subscription at any time. If you cancel during the trial period, you won't be charged."
+            },
+            {
+                "question": "Do you offer student discounts?",
+                "answer": "Yes, we offer a 30% discount for verified students. Contact our support team with your student ID for verification."
+            },
+            {
+                "question": "Is there a mobile app available?",
+                "answer": "Yes, we have iOS and Android apps that sync with your web account. All features are available on mobile."
+            },
+            {
+                "question": "How often is new content added?",
+                "answer": "We add new practice questions and video lessons weekly. Premium members get early access to all new content."
+            }
+        ];
+
+        const footerPlatformLinks = [
+            { "label": "Features", "href": "#features" },
+            { "label": "Pricing", "href": "#pricing" },
+            { "label": "Mobile App", "href": "#app" },
+            { "label": "API", "href": "#api" },
+            { "label": "Status", "href": "#status" }
+        ];
+
+        const footerResourcesLinks = [
+            { "label": "Study Guides", "href": "#guides" },
+            { "label": "Blog", "href": "#blog" },
+            { "label": "Webinars", "href": "#webinars" },
+            { "label": "Help Center", "href": "#help" },
+            { "label": "Community", "href": "#community" }
+        ];
+
+        const footerCompanyLinks = [
+            { "label": "About Us", "href": "#about" },
+            { "label": "Careers", "href": "#careers" },
+            { "label": "Press", "href": "#press" },
+            { "label": "Contact", "href": "#contact" },
+            { "label": "Partners", "href": "#partners" }
+        ];
+
+        // Reusable Render Functions
+        function renderNavigation(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="text-gray-600 hover:text-primary transition-colors flex items-center gap-2"><i class="${item.icon}"></i>${item.label}</a></li>`
+            ).join("");
+        }
+
+        function renderFeatures(items) {
+            return items.map(item => 
+                `<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 ${item.color} bg-opacity-10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="${item.icon} text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-semibold mb-3">${item.title}</h3>
+                    <p class="text-gray-600">${item.description}</p>
+                </div>`
+            ).join("");
+        }
+
+        function renderPricingCards(items) {
+            return items.map(item => {
+                const highlightClass = item.highlighted ? "ring-2 ring-primary transform scale-105" : "";
+                const colorClass = item.color === "primary" ? "bg-primary" : item.color === "indigo" ? "bg-indigo-600" : "bg-gray-600";
+                
+                return `<div class="bg-white rounded-xl shadow-lg overflow-hidden ${highlightClass}">
+                    <div class="p-8">
+                        <div class="mb-6">
+                            <span class="inline-block px-4 py-1 ${colorClass} bg-opacity-10 text-${item.color} rounded-full text-sm font-semibold">${item.name}</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-baseline">
+                                <span class="text-5xl font-bold">${item.price}</span>
+                                <span class="text-gray-500 ml-2">/${item.period}</span>
+                            </div>
+                            <p class="text-gray-600 mt-2">${item.description}</p>
+                        </div>
+                        <ul class="space-y-3 mb-8">
+                            ${item.features.map(feature => `<li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i><span>${feature}</span></li>`).join("")}
+                        </ul>
+                        <button class="w-full py-3 ${item.highlighted ? "bg-primary text-white hover:bg-indigo-700" : "bg-gray-100 text-gray-800 hover:bg-gray-200"} rounded-lg font-semibold transition-colors">
+                            ${item.cta}
+                        </button>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function renderTestimonials(items) {
+            return items.map(item => {
+                const stars = Array(item.rating).fill().map(() => '<i class="fas fa-star text-yellow-400"></i>').join("");
+                
+                return `<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-heading font-semibold">${item.name}</h4>
+                            <p class="text-gray-600 text-sm">${item.role}</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">${stars}</div>
+                    <p class="text-gray-700">"${item.text}"</p>
+                </div>`;
+            }).join("");
+        }
+
+        function renderFAQ(items) {
+            return items.map(item => 
+                `<div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left font-semibold flex justify-between items-center hover:bg-gray-50">
+                        <span>${item.question}</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 py-4 bg-gray-50 hidden">
+                        <p class="text-gray-600">${item.answer}</p>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="hover:text-white transition-colors">${item.label}</a></li>`
+            ).join("");
+        }
+
+        // Initialize Page
+        document.addEventListener("DOMContentLoaded", function() {
+            // Render all sections
+            document.getElementById("nav-menu").innerHTML = renderNavigation(navigationData);
+            document.getElementById("mobile-nav-menu").innerHTML = renderNavigation(navigationData);
+            document.getElementById("features-grid").innerHTML = renderFeatures(featuresData);
+            document.getElementById("pricing-cards").innerHTML = renderPricingCards(pricingData);
+            document.getElementById("testimonials-grid").innerHTML = renderTestimonials(testimonialsData);
+            document.getElementById("faq-list").innerHTML = renderFAQ(faqData);
+            document.getElementById("footer-platform-links").innerHTML = renderFooterLinks(footerPlatformLinks);
+            document.getElementById("footer-resources-links").innerHTML = renderFooterLinks(footerResourcesLinks);
+            document.getElementById("footer-company-links").innerHTML = renderFooterLinks(footerCompanyLinks);
+
+            // Mobile menu toggle
+            document.getElementById("mobile-menu-btn").addEventListener("click", function() {
+                const menu = document.getElementById("mobile-menu");
+                menu.classList.toggle("hidden");
+                this.innerHTML = menu.classList.contains("hidden") 
+                    ? '<i class="fas fa-bars text-2xl"></i>' 
+                    : '<i class="fas fa-times text-2xl"></i>';
+            });
+
+            // FAQ accordion
+            document.querySelectorAll(".faq-question").forEach(button => {
+                button.addEventListener("click", function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector("i");
+                    
+                    answer.classList.toggle("hidden");
+                    icon.classList.toggle("rotate-180");
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            document.addEventListener("click", function(event) {
+                const link = event.target.closest("a[href^='#']");
+                if (!link) return;
+                
+                const href = link.getAttribute("href");
+                if (href === "#") return;
+                
+                event.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ 
+                        behavior: "smooth", 
+                        block: "start" 
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById("mobile-menu");
+                    if (!mobileMenu.classList.contains("hidden")) {
+                        mobileMenu.classList.add("hidden");
+                        document.getElementById("mobile-menu-btn").innerHTML = '<i class="fas fa-bars text-2xl"></i>';
+                    }
+                }
+            });
+
+            // Cookie consent
+            const cookieConsent = document.getElementById("cookie-consent");
+            const cookieAccept = document.getElementById("cookie-accept");
+            
+            if (!localStorage.getItem("cookiesAccepted")) {
+                cookieConsent.classList.remove("hidden");
+            }
+            
+            cookieAccept.addEventListener("click", function() {
+                localStorage.setItem("cookiesAccepted", "true");
+                cookieConsent.classList.add("hidden");
+            });
+            
+            document.getElementById("cookie-settings").addEventListener("click", function() {
+                alert("Cookie settings would open here in a real implementation.");
+            });
+
+            // CTA button handlers
+            document.querySelectorAll("button:contains('Start Free Trial'), button:contains('Get Started Free')").forEach(button => {
+                button.addEventListener("click", function() {
+                    alert("Starting your 14-day free trial... Redirecting to signup.");
+                });
+            });
+
+            document.querySelectorAll("button:contains('Explore Premium'), button:contains('Get Premium Now')").forEach(button => {
+                button.addEventListener("click", function() {
+                    document.querySelector("#pricing").scrollIntoView({ behavior: "smooth" });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

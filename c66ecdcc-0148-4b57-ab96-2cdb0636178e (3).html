@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Resources | StudyMaster Pro</title>
+    <meta name="description" content="Access comprehensive study materials, guides, and resources for exam preparation.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gray-50">
+    <div class="container mx-auto px-4 py-12">
+        <h1 class="text-4xl font-bold text-center mb-12">Study Resources</h1>
+        
+        <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+
+    <script>
+        const resources = [
+            {
+                "category": "Study Guides",
+                "items": [
+                    "Comprehensive subject guides",
+                    "Exam strategy handbooks",
+                    "Time management techniques",
+                    "Stress reduction methods"
+                ],
+                "icon": "fas fa-book",
+                "color": "from-blue-500 to-blue-600"
+            },
+            {
+                "category": "Practice Materials",
+                "items": [
+                    "Sample question banks",
+                    "Previous year papers",
+                    "Mock test series",
+                    "Answer key solutions"
+                ],
+                "icon": "fas fa-clipboard-list",
+                "color": "from-green-500 to-green-600"
+            },
+            {
+                "category": "Video Content",
+                "items": [
+                    "Concept explanation videos",
+                    "Problem solving tutorials",
+                    "Expert interview series",
+                    "Study technique webinars"
+                ],
+                "icon": "fas fa-play-circle",
+                "color": "from-purple-500 to-purple-600"
+            }
+        ];
+
+        function renderResources(resources) {
+            return resources.map(resource => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r ${resource.color} p-6 text-white">
+                        <div class="flex items-center">
+                            <i class="${resource.icon} text-3xl mr-4"></i>
+                            <h3 class="text-2xl font-bold">${resource.category}</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            ${resource.items.map(item => `<li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>${item}</li>`).join("")}
+                        </ul>
+                        <button class="mt-6 w-full py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold transition-colors">
+                            Explore ${resource.category}
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("resources-grid").innerHTML = renderResources(resources);
+    </script>
+</body>
+</html>

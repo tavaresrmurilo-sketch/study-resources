@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Features | StudyMaster Pro</title>
+    <meta name="description" content="Discover all premium features including AI study plans, expert tutoring, and advanced analytics for exam success.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <div class="container mx-auto px-4 py-12">
+        <h1 class="text-4xl font-heading font-bold text-center mb-12">Premium Features</h1>
+        
+        <div id="premium-details" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"></div>
+    </div>
+
+    <script>
+        const premiumFeatures = [
+            {
+                "title": "AI-Powered Study Plans",
+                "description": "Our AI analyzes your learning style, schedule, and exam date to create a personalized study plan that adapts as you progress.",
+                "details": [
+                    "Dynamic scheduling based on performance",
+                    "Adaptive difficulty adjustment",
+                    "Optimal study time recommendations",
+                    "Progress-based plan updates"
+                ],
+                "icon": "fas fa-robot",
+                "color": "bg-blue-100 text-blue-600"
+            },
+            {
+                "title": "Expert 24/7 Tutoring",
+                "description": "Get instant help from subject matter experts whenever you need it, day or night.",
+                "details": [
+                    "Live chat with certified tutors",
+                    "Screen sharing for problem solving",
+                    "Scheduled one-on-one sessions",
+                    "Subject-specific expert matching"
+                ],
+                "icon": "fas fa-headset",
+                "color": "bg-green-100 text-green-600"
+            },
+            {
+                "title": "Advanced Analytics Dashboard",
+                "description": "Comprehensive analytics to track every aspect of your preparation and identify areas for improvement.",
+                "details": [
+                    "Performance trend analysis",
+                    "Weakness identification",
+                    "Time management insights",
+                    "Comparative benchmarking"
+                ],
+                "icon": "fas fa-chart-bar",
+                "color": "bg-purple-100 text-purple-600"
+            },
+            {
+                "title": "Unlimited Practice Tests",
+                "description": "Access thousands of practice questions with detailed explanations and performance tracking.",
+                "details": [
+                    "Full-length simulated exams",
+                    "Topic-specific question banks",
+                    "Timed test environments",
+                    "Detailed answer explanations"
+                ],
+                "icon": "fas fa-file-alt",
+                "color": "bg-orange-100 text-orange-600"
+            },
+            {
+                "title": "Expert Video Library",
+                "description": "Premium video lessons from top educators covering all major exam topics and strategies.",
+                "details": [
+                    "HD video lessons",
+                    "Download for offline viewing",
+                    "Interactive quizzes",
+                    "Expert tips and tricks"
+                ],
+                "icon": "fas fa-video",
+                "color": "bg-red-100 text-red-600"
+            },
+            {
+                "title": "Smart Flashcard System",
+                "description": "Advanced flashcard system with spaced repetition algorithm for optimal memory retention.",
+                "details": [
+                    "Custom card creation",
+                    "Spaced repetition algorithm",
+                    "Image and audio support",
+                    "Progress tracking per card"
+                ],
+                "icon": "fas fa-layer-group",
+                "color": "bg-indigo-100 text-indigo-600"
+            }
+        ];
+
+        function renderPremiumFeatures(features) {
+            return features.map(feature => `
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                    <div class="flex items-start mb-4">
+                        <div class="${feature.color} w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                            <i class="${feature.icon} text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-heading font-semibold">${feature.title}</h3>
+                            <p class="text-gray-600 mt-2">${feature.description}</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 mt-4">
+                        ${feature.details.map(detail => `<li class="flex items-center text-gray-700"><i class="fas fa-check text-green-500 mr-2"></i>${detail}</li>`).join("")}
+                    </ul>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("premium-details").innerHTML = renderPremiumFeatures(premiumFeatures);
+    </script>
+</body>
+</html>
